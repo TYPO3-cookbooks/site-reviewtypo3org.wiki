@@ -2,8 +2,8 @@
 
 In `syslog` there is a message
 
-`WARN  com.google.gerrit.server.account.AccountManager : Email user@example.org is already assigned to account [account_id]; cannot create external ID gerrit:[username] with the same email for account [account_id].
-`
+`WARN  com.google.gerrit.server.account.AccountManager : Email user@example.org is already assigned to account [account_id]; cannot create external ID gerrit:[username] with the same email for account [account_id].`
+
 If you requesting the users external IDs via the REST API (https://www.gerritcodereview.com/rest-api-accounts.html)
 `https://review.typo3.org/accounts/[account_id]/external.ids` and see next to the usual `"identity": "username:[username]"` and `"identity": "gerrit:[username]"` a third identity `"identity": "mailto:user@example.org",` which contains the email address as value additionally you need to delete that external id (again via REST API) using 
 
@@ -14,7 +14,8 @@ X-Gerrit-Auth: XXX
 
 [
  "mailto:user@example.org"
-]```
+]
+```
 
 On the next login attempt the email address will be added as value to `"identity": "gerrit:[username]"` and the login succeeds.
 
