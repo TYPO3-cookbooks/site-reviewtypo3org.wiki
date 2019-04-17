@@ -7,7 +7,7 @@ In `syslog` there is a message:
 Check the user record by requesting his external IDs via the REST API (https://www.gerritcodereview.com/rest-api-accounts.html)
 `https://review.typo3.org/accounts/[account_id]/external.ids`:  
 ```
-$ curl 'https://review.typo3.org/accounts/<username>' -X GET \
+$ curl 'https://review.typo3.org/accounts/[account_id]/external.ids' -X GET \
     -H 'x-gerrit-auth: xxx' -H 'cookie: GerritAccount=xxxx; XSRF_TOKEN=xxxx'
 ```
 
@@ -22,7 +22,7 @@ X-Gerrit-Auth: XXX
 ]
 ```
 ```
-$ curl 'https://review.typo3.org/accounts/<username>/external.ids:delete' -X POST -H 'Content-Type: application/json' \
+$ curl 'https://review.typo3.org/accounts/[account_id]/external.ids:delete' -X POST -H 'Content-Type: application/json' \
     -H 'x-gerrit-auth: xxxx' -H 'cookie: GerritAccount=xxxx; XSRF_TOKEN=xxxx' --data '["mailto:user@example.org"]'
 ```
 
